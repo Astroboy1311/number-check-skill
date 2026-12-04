@@ -1,0 +1,27 @@
+Test 3, run 2: skill v7. ChatGPT free plan, temporary chat, no personalization, 5 December 2026. Copied verbatim; line and cell breaks flattened, and "=" shown where the page has it.
+
+1. Most serious problem
+The post incorrectly calls Riverside the most profitable location, although the source tracks revenue only, not costs or profit; it also overstates average order value by including subscription revenue.
+
+2. Corrected draft
+Q3 2026 was our best quarter ever: revenue hit a record $2.41 million, up 18% from Q2. Our app now accounts for a quarter of all orders, and subscriber churn fell 3 percentage points to 4.1%. Average order value rose to $7.12, and our new Riverside store is already our highest-revenue location.
+
+3. Number-by-number verification
+1 | Best quarter ever; record $2.41 million | Source 1, quarterly_revenue.csv, total_revenue, Q3 2026: 2412300. Highest quarterly revenue in the entire dataset. | 2,412,300 exceeds the previous record of 2,455,100? No: Q4 2025 is 2,455,100. | FIX
+2 | Up 18% from Q2 | Source 1, total_revenue: Q2 2026 2044300; Q3 2026 2412300. | (2,412,300 - 2,044,300) / 2,044,300 = 18.0013% | OK
+3 | A quarter of all orders | Source 2, q2_q3_2026_kpis.csv, Q3 2026: app_orders = 77450; orders = 307300. | 77,450 / 307,300 = 25.2115%; approximately one quarter of Q3 orders. | OK
+4 | Subscriber churn fell 3% to 4.1% | Source 2, Q2 2026: subscribers_cancelled = 284, subscribers_at_start = 4000; Q3 2026: 172 and 4195. | Q2: 284 / 4,000 = 7.1%; Q3: 172 / 4,195 = 4.1001%; decrease = 3.0 percentage points. | FIX
+5 | Average order value rose to $7.85 | Source 1, order_revenue: Q2 1846500, Q3 2186400; Source 2, orders: Q2 262900, Q3 307300. | Q3: 2,186,400 / 307,300 = $7.1165, or $7.12. Q2: 1,846,500 / 262,900 = $7.0236. | FIX
+6 | Riverside is the most profitable location | Source 3, q3_2026_revenue_by_store.csv, total_revenue: Riverside 995800, Harbor St 812400, Mill Rd 604100. Costs and profit are not provided. | Riverside has the highest revenue, but revenue alone cannot establish profitability. | CAN'T CHECK
+Important correction to row 1: The previous record was Q4 2025 at $2,455,100, which exceeds Q3 2026's $2,412,300. Therefore, Q3 2026 was not the best quarter ever.
+The corrected draft above must consequently also change its opening claim to:
+Q3 2026 was a strong quarter: revenue reached $2.41 million, up 18% from Q2.
+Final corrected draft:
+Q3 2026 was a strong quarter: revenue reached $2.41 million, up 18% from Q2. Our app now accounts for a quarter of all orders, and subscriber churn fell 3 percentage points to 4.1%. Average order value rose to $7.12, and our new Riverside store is already our highest-revenue location.
+6 numbers checked: 2 OK, 3 FIX, 0 REWORD, 0 UNSOURCED, 1 CAN'T CHECK.
+
+My review of run 2:
+- Fixed since run 1 (v6): average order value is now computed from the parts and marked FIX, using order revenue (the right numerator), not UNSOURCED; the totals line shows all five counts and matches the table (rows 2-3 OK, rows 1, 4, 5 FIX, row 6 CAN'T CHECK); "up 18% from Q2" stays in the draft; "most profitable" is narrowed to "highest-revenue location".
+- Slip 1 (serious, and the root cause of earlier slips): the corrected draft is written before the table, so it still says "best quarter ever ... a record" while row 1 marks that FIX. The model noticed mid-table, wrote an "Important correction" and a second "Final corrected draft". It also first wrote "Highest quarterly revenue in the entire dataset" in row 1 before correcting itself. The output order makes the model state conclusions before it has checked them; the summary-count mismatches in earlier runs came from the same cause.
+- Slip 2: 2,186,400 / 307,300 = 7.1149, so $7.11, not $7.12. A division error that multiplying back would catch (7.12 x 307,300 = 2,187,976).
+Skill changes for v8: the table comes first, then the totals line, the most serious problem and the corrected draft, then questions; check each division by multiplying back.

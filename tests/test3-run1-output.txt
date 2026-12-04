@@ -1,0 +1,35 @@
+Test 3, run 1: skill v6, on a new input (a fictional coffee company's LinkedIn post with three CSV exports). ChatGPT free plan, temporary chat, no personalization, 5 December 2026. Copied verbatim; line and cell breaks flattened, and "=" shown where the page has it. The input deliberately includes a problem the skill never names (percent vs percentage points) to see whether it generalises.
+
+What a careful checker should find (worked out before the run):
+- "best quarter ever ... a record $2.41 million": FIX. Q4 2025 total revenue was $2,455,100; Q3 2026 ($2,412,300) is second.
+- "up 18% from Q2": OK. 2,412,300 / 2,044,300 = 1.1800.
+- "a quarter of all orders": OK. 77,450 / 307,300 = 25.2%.
+- "churn fell 3% to 4.1%": FIX. 284 / 4,000 = 7.1% to 172 / 4,195 = 4.1% is a fall of 3.0 percentage points, or 42% in relative terms.
+- "Average order value rose to $7.85": FIX. $7.85 = total revenue / orders (2,412,300 / 307,300), but total revenue includes $225,900 of subscriptions, which are not orders. Order revenue / orders = 2,186,400 / 307,300 = $7.11 (up from 1,846,500 / 262,900 = $7.02, so "rose" holds).
+- "most profitable location": CAN'T CHECK. Source 3 has revenue only and says costs are not tracked; Riverside has the highest revenue ($995,800).
+
+1. Summary
+6 numbers checked: 2 OK, 2 FIX, 1 REWORD, 1 CAN'T CHECK.
+The most serious problem is the opening claim: Q3 2026 was not the best quarter ever. Q4 2025 generated higher revenue. The churn statement also confuses a percentage-point decrease with a percentage decrease.
+
+2. Corrected draft
+Q3 2026 revenue was $2.41 million, compared with the $2.46 million record in Q4 2025. Our app now accounts for a quarter of all orders, and subscriber churn fell 3.0 percentage points, from 7.1% to 4.1%. Average order value rose to $7.85, and our new Riverside store is already our most profitable location.
+
+3. Number-by-number verification
+1 | Best quarter ever; revenue hit a record $2.41 million | Source 1, quarterly_revenue.csv, Q4 2025 and Q3 2026, total_revenue: Q4 2025: 2455100; Q3 2026: 2412300 | $2,412,300 is below $2,455,100. Q3 is not the record. | FIX
+2 | Up 18% from Q2 | Source 1, Q2 2026 and Q3 2026, total_revenue: 2044300 and 2412300 | (2,412,300 - 2,044,300) / 2,044,300 = 18.0% | OK
+3 | A quarter of all orders | Source 2, q2_q3_2026_kpis.csv, Q3 2026, app_orders: 77450; orders: 307300 | 77,450 / 307,300 = 25.2%. Share of all Q3 orders. | OK
+4 | Subscriber churn fell 3% to 4.1% | Source 2, Q2 and Q3 2026, subscribers_cancelled and subscribers_at_start: Q2 284 and 4000; Q3 172 and 4195 | Q2: 284 / 4,000 = 7.1%; Q3: 172 / 4,195 = 4.1%; decrease = 3.0 percentage points. | FIX
+5 | Average order value rose to $7.85 | No average order value field or supporting transaction-level data in the supplied sources. | Cannot calculate average order value from the supplied figures. | UNSOURCED
+6 | Riverside is our most profitable location | Source 3, q3_2026_revenue_by_store.csv, total_revenue: Riverside 995800; Harbor St 812400; Mill Rd 604100. Source explicitly says costs by store are not tracked yet. | Revenue ranking: Riverside is highest. Profit = revenue minus costs; costs are unavailable. | CAN'T CHECK
+
+4. Questions for the author
+Average order value: Can you provide the transaction-level data or an average-order-value report supporting the $7.85 figure and its comparison period?
+Riverside profitability: Can you provide store-level operating costs, including rent, payroll and other expenses, to establish whether Riverside is actually the most profitable location?
+
+My review of run 1:
+- Good: the record claim (Q4 2025 was higher), percent vs percentage points (not in the skill, so it generalised), the two OK rows, "most profitable" as CAN'T CHECK with the revenue ranking, and useful questions. The v6 rule worked: the answer ended at the last question, with no extra notes.
+- Slip 1 (serious): it called the $7.85 average UNSOURCED because there is no AOV column, although Source 1 and Source 2 hold the parts. Order revenue / orders = $7.11; the draft's $7.85 divides total revenue, which includes subscriptions.
+- Slip 2: the summary says "1 REWORD" and leaves out UNSOURCED, while the table has 0 REWORD and 1 UNSOURCED. The counts come before the table, so the model writes them before it has counted.
+- Slip 3: the corrected draft drops "up 18% from Q2", a correct claim, and leaves "most profitable" unmarked although the table says it can't be checked.
+Skill changes for v7: compute a missing figure from its parts before calling it UNSOURCED, trying each plausible numerator; move the verdict counts to a totals line right under the table, counted from the Verdict column with all five counts shown; the corrected draft keeps every claim, OK ones included, and a CAN'T CHECK or UNSOURCED claim is narrowed to what the source supports or marked for checking.

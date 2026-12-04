@@ -1,0 +1,28 @@
+Test 1, run 3: skill v4. ChatGPT free plan, temporary chat, no personalization, 5 December 2026. Copied verbatim; line and cell breaks flattened, and "=" shown where the page has it.
+
+1. Summary
+7 claims checked: 1 OK, 4 FIX, 2 REWORD, 0 UNSOURCED, 0 CAN'T CHECK.
+The most serious problem is that the draft repeatedly presents optional-question respondent percentages as percentages of all developers or companies. The claim that most organizations leave AI use to individuals is also incorrect: the actual figure is 29.7%.
+
+2. Corrected draft
+Stack Overflow's 2026 survey of 30,903 respondents shows AI has won the workplace: 62% of respondents who answered the AI attitude question are favorable toward AI tools, and nearly a third of daily AI users who answered the time-use question (30.9%) now use AI for more than four hours a day. Only 24% of respondents who answered the organization-use question reported that their company provides approved AI tools and guidance, while 29.7% said AI use is mostly optional and left up to individuals. Among respondents who answered both the AI-use and attitude questions, 81% of those using AI 4+ hours a day are favorable, versus 47% of those using AI for less than an hour and not every day. This is an association, not evidence that heavy use drives satisfaction.
+
+3. Number-by-number verification
+1 | Survey of 30,903 developers | Source 1, survey file description: "30,903 respondents" | 30,903 respondents; matches the survey total. | OK
+2 | 62% of developers are favorable toward AI | Source 1, AI attitude question, All Respondents, n = 14,428: "Very favorable 4,564 (31.6%)" and "Somewhat favorable 4,385 (30.4%)" | (4,564 + 4,385) / 14,428 = 62.018%; base is 14,428 respondents answering this question, not all 30,903. | FIX
+3 | Nearly a third (31%) use AI for more than four hours a day | Source 1, daily AI workday question, All Respondents, n = 10,926: "4+ hours/day 3,378 (30.9%)" | 3,378 / 10,926 = 30.917%; base is respondents answering the time-use question, not all developers. | FIX
+4 | 24% of companies provide approved AI tools and guidance | Source 1, organization-use question, All Respondents, n = 13,167: "My organization provides approved AI tools and guidance for how to use them 3,154 (24.0%)" | 3,154 / 13,167 = 23.954%; base is respondents answering the organization question, not all companies. | FIX
+5 | Most leave AI use up to individuals | Source 1, organization-use question, All Respondents, n = 13,167: "AI use is mostly optional and left up to individuals 3,915 (29.7%)" | 3,915 / 13,167 = 29.733%; 29.7% is not a majority. | FIX
+6 | 81% versus 47% favorable | Source 2, analyst's cross-tab: "4+ hours/day: 81.3% favorable (n = 3,372)" and "less than 1 hour and not every day: 47.4% favorable (n = 756)" | 81.3% rounds to 81%; 47.4% rounds to 47%. Both groups exceed 100 respondents. | REWORD
+7 | Heavy use drives satisfaction | Source 2, analyst's cross-tab of respondents answering both questions | 81.3% versus 47.4% shows an association; no causal effect is established. | REWORD
+
+[Extra section, not asked for: "Important base and methodology findings", restating the bases of the 62%, 30.9%, 24%/29.7% and the cross-tab group sizes.]
+
+4. Questions for the author
+None. The supplied sources are sufficient to correct the numerical claims and their underlying bases.
+
+My review of run 3:
+- Fixed since v3: the full answer displays (the < rule works: it wrote "less than 1 hour"); summary counts match the table (1 + 4 + 2 = 7); "most" is a FIX with the figure; "drives" is a REWORD.
+- Left: an extra section outside the four; "more than four hours" kept for "4+"; "Questions: None" written instead of leaving the section out; it reworded to the question's base rather than also giving the share of all respondents (3,378 / 30,903 = 10.9%), which the skill allows.
+- Verdict: I would hand this over with three small edits.
+Skill changes for v5: boundary words ("4+" means at least 4, not more than 4); end after the table when there are no questions; stronger wording on extra sections.

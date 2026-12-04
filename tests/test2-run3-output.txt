@@ -1,0 +1,20 @@
+Test 2, run 3: skill v8. ChatGPT free plan, temporary chat, no personalization, 5 December 2026. Copied verbatim; line and cell breaks flattened, and "=" shown where the page has it.
+
+# | Draft says | Source says (where) | Check (arithmetic or base) | Verdict
+1 | Overspent its budget by $118.8 million in 2024-25 | Source 1, 2024-25 row, Adopted budget: 819.6; Actual spending: 938.4. Final budget: 969.2. | 938.4 − 819.6 = 118.8 million. However, 938.4 − 969.2 = −30.8 million. It exceeded the adopted budget, not the final budget. | FIX
+2 | A 12.7% overrun | Source 1, 2024-25 row, same columns. | 118.8 / 819.6 × 100 = 14.4949%; 14.5%. Check: 14.5% × 819.6 = 118.842. The draft's 12.7% uses actual spending as denominator: 118.8 / 938.4 = 12.66%. | FIX
+3 | Driven by the January 2025 wildfires | Source 2, Year-End Financial Status Report, pages 68–69; Mid-Year report, page 14. | The Year-End report estimates $15.28 million in wildfire-response overspending eligible for FEMA reimbursement. The Mid-Year report identifies both labor agreements and wildfire response as primary factors. | REWORD
+4 | Gone over budget three years running | Source 1, all three fiscal-year rows, Adopted budget and Actual spending columns. | 2023-24: 891.9 − 837.2 = 54.7; 2024-25: 938.4 − 819.6 = 118.8; 2025-26: 987.7 − 897.8 = 89.9. All three exceed adopted budgets. | OK
+5 | By a combined $263.5 million | Source 1, all three fiscal-year rows, Adopted budget and Actual spending columns. | 54.7 + 118.8 + 89.9 = 263.4 million, not 263.5 million. | FIX
+6 | Overruns have doubled since 2023-24 | Source 1, 2023-24 and 2025-26 rows, Adopted budget and Actual spending columns. | 89.9 / 54.7 = 1.6435 times. For 2024-25, 118.8 / 54.7 = 2.172 times. The latest year's overrun has not doubled. | FIX
+
+Totals: 6 numbers/claims checked: 1 OK, 4 FIX, 1 REWORD, 0 UNSOURCED, 0 CAN'T CHECK.
+The most serious problem is the budget baseline: the draft describes spending as an overrun without distinguishing the adopted budget from the final budget. Against the final budget, the department was actually under budget in all three years.
+
+Corrected draft:
+The Fire Department overspent its adopted budget by $118.8 million in fiscal year 2024-25, a 14.5% overrun, with the Mid-Year report attributing projected overspending primarily to unbudgeted costs of new sworn labor agreements and the wildfire response. It has now gone over its adopted budget three years running, by a combined $263.4 million, and its overruns rose from $54.7 million in 2023-24 to $89.9 million in 2025-26.
+
+My review of run 3:
+- Fixed since run 2 (v5): "doubled since 2023-24" is now checked against both later years (2.17x to 2024-25, 1.64x to 2025-26) and replaced by the figures, not a negation; the corrected draft names both causes the source gives; nothing follows the corrected draft; the totals match the table (row 4 OK, rows 1, 2, 5, 6 FIX, row 3 REWORD). It also checked that the department was under its final budget in all three years (912.4, 969.2 and 1,014.2 against 891.9, 938.4 and 987.7), which is right.
+- Nit: the skill says to keep a figure the source puts on one cause, but the corrected draft drops the $15.28 million wildfire estimate (12.9% of the overrun). It is in row 3, so a reader still sees it.
+- Verdict: I would send this corrected draft, adding the $15.28 million figure.

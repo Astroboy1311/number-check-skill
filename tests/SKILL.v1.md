@@ -1,0 +1,48 @@
+---
+name: number-check
+description: Check every number in a draft (memo, slide, report, post or email) against its source data before it goes out, and return a verdict for each number plus a corrected draft. Use when someone asks to fact-check, verify, sanity-check or "check the numbers" in a draft that cites statistics, percentages, totals, growth rates or survey results, and has the source table, file or page to check against.
+---
+
+# Number check
+
+A draft is ready to send only when every number in it matches its source, says what it is a share of, and claims no more than the data shows. This skill checks all three, number by number.
+
+## What you need
+
+- The draft text.
+- The source or sources: a table, a CSV, a report excerpt or a published results page.
+
+Check only against the sources you were given. Never fill in a value from memory or from the web. If a number has no source in the input, mark it UNSOURCED.
+
+## Steps
+
+1. **List every number in the draft, in order.** Include numbers written as words or implied by words: "half", "a third", "doubled", "most", "majority", "nearly all", "record". Skip years and dates used only as labels, page numbers and citation numbers. Give each one its own row.
+2. **Find each number in the source.** Name exactly where it is (table and row and column, or page and line) and quote the source value as written.
+3. **Recompute every derived number** (shares, differences, growth rates, ratios, per-unit rates, totals) from the raw values in the source. Keep full precision and round only at the end. Show the arithmetic on one line, for example `3,378 / 10,926 = 30.9%`.
+4. **Check the base.** Ask what the number is a share or count of, both in the draft and in the source. The most common error is a draft that states or implies a bigger base than the source has: "developers" when the source says "respondents who answered this question", "all companies" when the source counts survey respondents, or a growth rate worked out on the wrong year. When the bases differ, give the share on the draft's base if the source allows it, or reword the claim to match the source's base.
+5. **Check the claim attached to the number.**
+   - Units and period: millions or billions, fiscal or calendar year, the as-of date.
+   - Rounding: the same number is rounded the same way everywhere, and parts that should add up to a total do.
+   - Comparisons: both groups are named, and each has at least 100 people or cases. If either group is smaller, flag it and give its size.
+   - Word strength: "most" or "majority" needs over 50%, "doubled" needs about 2x, and "largest" or "first" needs the whole ranking in the source. "Causes", "drives", "because of" or "leads to" need more than a comparison of groups. When the source only shows that two things go together, mark it REWORD.
+   - Source conflicts: if the source contradicts itself, for example a headline that doesn't match its own table, report both values and say which one you used.
+6. **Give each number one verdict.**
+   - OK: matches the source, the base is right and the claim holds.
+   - FIX: the number, base, unit or rounding is wrong. Give the corrected value.
+   - REWORD: the number is right but the words around it claim too much.
+   - UNSOURCED: nothing in the input supports it.
+   - CAN'T CHECK: the source is there but doesn't hold enough to confirm it.
+
+## Output, always in this order
+
+1. **Summary line:** `N numbers checked: a OK, b FIX, c REWORD, d UNSOURCED, e CAN'T CHECK.` Then one sentence naming the most serious problem.
+2. **Table** with these columns: # | Draft says | Source says (where) | Check (arithmetic or base) | Verdict.
+3. **Corrected draft:** the whole draft with only the changes your verdicts need, and each changed passage in **bold**. Keep the author's wording everywhere else. Don't add claims or numbers the draft didn't have, except the base or group size a FIX or REWORD needs.
+4. **Questions for the author:** only for things the source can't settle. Leave this section out if there are none.
+
+## Rules
+
+- Quote source values exactly as written, with their location.
+- Change only numbers and the claims attached to them, not style.
+- A number that is right on a different base from the one the draft names is a FIX or a REWORD, never OK.
+- If you are unsure, say CAN'T CHECK and explain why. Don't guess.

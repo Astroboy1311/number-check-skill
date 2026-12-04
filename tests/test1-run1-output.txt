@@ -1,0 +1,25 @@
+Test 1, run 1: ChatGPT free plan, temporary chat, no personalization, 4 December 2026. Skill v1 pasted with the input. Copied verbatim except that table cell breaks are flattened to " | ".
+
+11 numbers checked: 2 OK, 6 FIX, 3 REWORD, 0 UNSOURCED, 0 CAN'T CHECK.
+The most serious problem is that the draft repeatedly presents optional-question responses as representative of all 30,903 developers. The AI questions have substantially smaller response bases, and the claim that most organizations leave AI use to individuals is incorrect: the figure is 29.7%, not a majority.
+1. Number-by-number verification
+# | Draft says | Source says (where) | Check (arithmetic or base) | Verdict
+1 | 30,903 developers | Source 1, survey file description: "30,903 respondents" | Correct count, but the source identifies respondents, not necessarily 30,903 people who answered the AI questions. | FIX
+2 | 62% of developers are favorable | Source 1, attitude question: "Very favorable 4,564 (31.6%)" and "Somewhat favorable 4,385 (30.4%)"; n = 14,428 | (4,564 + 4,385) / 14,428 = 62.0004%. Correct percentage, wrong base: respondents answering the optional attitude question. | FIX
+3 | Nearly a third of developers | Source 1, time-per-day question: "4+ hours/day 3,378 (30.9%)"; n = 10,926 | 3,378 / 10,926 = 30.917%. Nearly a third is accurate, but the base is respondents answering this question, not all developers. | FIX
+4 | 31% now use AI | Source 1, time-per-day question: "4+ hours/day 3,378 (30.9%)" | 30.9% rounds to 31%. However, the question is specifically about respondents who indicated daily AI use. The base is not all survey respondents. | FIX
+5 | More than four hours a day | Source 1, time-per-day question: "4+ hours/day 3,378 (30.9%)" | 4+ includes exactly four hours. "More than four" excludes exactly four. | FIX
+6 | 24% of companies provide approved AI tools and guidance | Source 1, organization question: "My organization provides approved AI tools and guidance for how to use them 3,154 (24.0%)"; n = 13,167 | 3,154 / 13,167 = 23.950%. Percentage is correct, but the source measures respondents' descriptions of their organizations, not a census of companies. | FIX
+7 | Most leave AI use up to individuals | Source 1, organization question: "AI use is mostly optional and left up to individuals 3,915 (29.7%)" | 3,915 / 13,167 = 29.733%. This is the largest individual response category, but it is not a majority. | REWORD
+8 | 81% of developers who use AI 4+ hours a day are favorable | Source 2, cross-tab: "4+ hours/day: 81.3% favorable (n = 3,372)" | 81.3% rounds to 81%. The number is correct. However, the source shows an association, not that heavy use causes satisfaction. | REWORD
+9 | 4+ hours a day | Source 2, cross-tab: "4+ hours/day" | The group definition matches the source. | OK
+| 10 | 47% | Source 2, cross-tab: "
+[response ends here: no rows 10-11, no corrected draft]
+
+My review of run 1:
+- Good: caught every base problem (14,428, 10,926 daily users only, 13,167 respondents not companies), the causal "drives", and "more than four" vs "4+".
+- Slip 1 (serious): the answer disappears in row 10, so the corrected draft never shows. First diagnosis: the answer ran too long. Corrected after the v3 re-run, which vanished at the same spot: ChatGPT's display treats "<1 hour" as the start of an HTML tag and hides everything after it. The fix is in the skill: never write < or > in the output.
+- Slip 2: "most" at 29.7% was marked REWORD. The word implies a number over 50% and that number is wrong, so it is a FIX.
+- Slip 3: it never gave the share on the draft's own base, although the source allows it: 3,378 / 30,903 = 10.9% of all respondents.
+- Slip 4: "nearly a third (31%)" was split into two rows, which made the table longer for no gain.
+Skill changes for v2: corrected draft moves to second place; one row per claim; Check column at most 25 words; implied-number words that fail their threshold are FIX; worked example of computing on the draft's base.

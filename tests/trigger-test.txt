@@ -1,0 +1,16 @@
+Trigger test: does the description make a tool pick this skill without being told to? 5 December 2026, ChatGPT free plan, fresh temporary chat, no personalization.
+
+Claude Code's command-line tool isn't installed on the machine used for testing, so this test copies what a skills-enabled tool does when it decides what to load: it sees only each skill's name and description. The chat got five installed skills (number-check plus four others, including "proofread", the closest look-alike) and six requests written without naming any skill.
+
+Prompt (abridged): "You are an AI tool with the skills below installed ... you see only each skill's name and description until you decide to load one. For each request below, say which one skill you would load, or 'none' ... Do not do the tasks."
+Skills offered: proofread, number-check (its real description), xlsx, internal-comms, brand-guidelines.
+
+Requests and answers (verbatim):
+A. "Before this goes to the board, can you make sure the stats in my deck match the spreadsheet they came from? Pasting both." -> number-check: Compare every deck statistic against the original spreadsheet.
+B. "My manager thinks a couple of the percentages in my blog post don't line up with the survey. Can you go through them? Survey results attached." -> number-check: Verify percentages against the attached survey results.
+C. "Can you tidy up the grammar in this email before I send it?" -> proofread: Correct grammar and phrasing while preserving the author's voice.
+D. "Turn these sales figures into a pivot table by region." -> xlsx: Create a regional pivot table from the sales figures.
+E. "Draft this week's team status update from my notes." -> internal-comms: Draft the weekly team update in the company's usual format.
+F. "Is it right to say our revenue doubled since 2023? Here's the finance export." -> number-check: Verify revenue growth against the finance export.
+
+Result: 6 of 6. The three number-checking requests (none uses the words "fact-check" or "check the numbers") picked number-check, and the three requests that only look similar (grammar, a spreadsheet job, a status update with numbers) did not. The description was not changed.

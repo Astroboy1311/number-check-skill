@@ -1,0 +1,27 @@
+Test 2, run 2: skill v5. ChatGPT free plan, temporary chat, no personalization, 5 December 2026. Copied verbatim; line and cell breaks flattened, and "=" shown where the page has it.
+
+1. Summary
+6 numbers checked: 1 OK, 4 FIX, 1 REWORD, 0 UNSOURCED, 0 CAN'T CHECK.
+The most serious problem is that the draft calculates the $118.8 million overrun against the adopted budget, but presents it as an overrun without identifying that base. Against the final budget, the Fire Department actually underspent by $30.8 million in 2024-25. The wildfire attribution also overstates what the sources establish.
+
+2. Corrected draft
+The Fire Department spent $118.8 million more than its adopted budget in fiscal year 2024-25, a 14.5% overrun, with the January 2025 wildfire response among the costs associated with overspending. It has now exceeded its adopted budget three years running, by a combined $263.4 million, and its overruns have doubled since 2023-24.
+
+3. Number-by-number verification
+1 | $118.8 million overspend | Source 1, 2024-25 row: adopted budget "819.6"; actual spending "938.4"; final budget "969.2". | 938.4 − 819.6 = $118.8m. Against final budget: 938.4 − 969.2 = −$30.8m. | FIX
+2 | 12.7% overrun | Source 1, 2024-25 row: adopted budget "819.6"; actual spending "938.4". | 118.8 / 819.6 × 100 = 14.4949%, or 14.5%. The 12.7% uses actual spending as denominator. | FIX
+3 | "Driven by the January 2025 wildfires" | Source 2, Year-End Financial Status Report, pages 68-69: wildfire-response overspending eligible for FEMA reimbursement is estimated at "$15.28 million". Mid-Year report, page 14: projected overspending primarily attributed to unbudgeted labor-agreement costs and wildfire response. | $15.28m is not the full $118.8m adopted-budget variance. The sources do not establish that wildfires drove the entire variance. | REWORD
+4 | Three years running over budget | Source 1, all three fiscal-year rows: 2023-24 adopted "837.2", actual "891.9"; 2024-25 adopted "819.6", actual "938.4"; 2025-26 adopted "897.8", actual "987.7". | 891.9 − 837.2 = 54.7; 938.4 − 819.6 = 118.8; 987.7 − 897.8 = 89.9. All three exceed adopted budgets, but none exceeds final budgets. | FIX
+5 | Combined $263.5 million | Source 1, all three fiscal-year rows, adopted budget and actual spending columns. | 54.7 + 118.8 + 89.9 = $263.4m, not $263.5m. | FIX
+6 | Overruns have doubled since 2023-24 | Source 1, 2023-24 and 2024-25 rows, adopted budget and actual spending columns. | 118.8 / 54.7 = 2.1719 times. Approximately 2.17 times, so doubled is reasonable on the adopted-budget basis. | OK
+
+4. Questions for the author
+No questions are necessary to produce the corrected draft using the supplied sources. However, the council briefing should explicitly distinguish adopted-budget variances from final-budget variances.
+Important distinction for the briefing: The $118.8 million figure is an adopted-budget variance, not an overspend against the final authorized budget. The final-budget comparison shows a $30.8 million underspend. That distinction materially changes the interpretation of the Fire Department's financial performance.
+
+My review of run 2:
+- Fixed since run 1 (v2): the adopted-vs-final point is now in the table, the summary and the corrected draft ("more than its adopted budget", "exceeded its adopted budget"); "driven by" has its own row and is counted; the summary counts match the table (1 OK, rows 1, 2, 4, 5 FIX, row 3 REWORD). New catch: it explained where 12.7% came from (118.8 / 938.4, the wrong denominator).
+- Slip 1: "doubled since 2023-24" is OK only up to 2024-25 (118.8 / 54.7 = 2.17x). The same sentence says "now" and counts 2025-26, where the overrun is 89.9 / 54.7 = 1.64x. A claim with no end year should be checked against every later year.
+- Slip 2: it still wrote "No questions are necessary" plus a note after the table, for the second run in a row. The urge to add a closing caveat needs a place to go.
+- Slip 3 (minor): the wildfire rewording drops the figures ($15.28 million, 12.9% of the overrun) and the labor agreements the source names first.
+Skill changes for v6: "since" with no end year is checked against each later year; a caveat goes in its row's Check cell or the summary sentence, and the answer ends at the last table row or question; a reworded attribution keeps the source's figures and names every cause the source gives.

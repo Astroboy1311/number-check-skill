@@ -1,0 +1,25 @@
+Test 2, run 1: ChatGPT free plan, temporary chat, no personalization, 4 December 2026. Skill v2. Copied verbatim except that line and cell breaks are flattened.
+
+5 numbers checked: 2 OK, 3 FIX, 0 REWORD, 0 UNSOURCED, 0 CAN'T CHECK.
+The most serious problem is the attribution of the $118.8 million overspend to the January wildfires: the source identifies additional labor-agreement costs as a primary contributor and estimates wildfire-response overspending at only $15.28 million.
+1. Corrected draft
+The Fire Department overspent its budget by $118.8 million in fiscal year 2024-25, a 14.5% overrun, with projected overspending attributed primarily to unbudgeted costs of new sworn labor agreements and the wildfire response. It has now gone over budget three years running, by a combined $263.4 million, and its overruns have not doubled in the latest year compared with 2023-24.
+2. Number-by-number check
+1 | $118.8 million overspend | Source 1, 2024-25 row: adopted budget 819.6; actual spending 938.4 | 938.4 − 819.6 = $118.8m | OK
+2 | 12.7% overrun | Source 1, 2024-25 row: adopted budget 819.6; actual spending 938.4 | 118.8 / 819.6 × 100 = 14.4949% ≈ 14.5% | FIX
+3 | Three years running | Source 1, rows 2023-24, 2024-25 and 2025-26 | 891.9 > 837.2; 938.4 > 819.6; 987.7 > 897.8 | OK
+4 | Combined $263.5 million | Source 1, all three fiscal-year rows | (891.9 − 837.2) + (938.4 − 819.6) + (987.7 − 897.8) = 263.4m | FIX
+5 | Overruns have doubled since 2023-24 | Source 1, 2023-24 and 2025-26 rows | 2023-24: 54.7m; 2025-26: 89.9m; 89.9 / 54.7 = 1.64x | FIX
+3. Additional claim and source checks
+The wildfire attribution needs particular attention: Source 2, Year-End Financial Status Report, pages 68–69: wildfire-response overspending eligible for FEMA reimbursement is estimated at $15.28 million. Source 2, Mid-Year Financial Status Report, page 14: Fire's projected overspending is attributed primarily to unbudgeted costs of new sworn labor agreements and the wildfire response. The $15.28 million wildfire estimate is approximately 12.9% of the $118.8 million adopted-budget overrun: 15.28/118.8×100 = 12.86%. This does not establish that the wildfires drove the overall overspend. The source explicitly identifies multiple contributors.
+Important distinction about the budget base: The $118.8 million overrun is calculated against the adopted budget, not the final budget. Against the final 2024-25 budget of $969.2 million, actual spending of $938.4 million was $30.8 million below budget.
+4. Questions for the author
+None required to complete the checks against the supplied sources.
+
+My review of run 1:
+- Good: 12.7% -> 14.5% (right base), 263.5 -> 263.4 (the parts don't add to the draft's total), "doubled" -> 1.64x, wildfire share 12.9%, and it spotted that against the final budget Fire was $30.8M under.
+- Slip 1: "driven by the January 2025 wildfires" got no row, so the summary says 0 REWORD while calling it the most serious problem.
+- Slip 2: the adopted-vs-final point never reached the table or the corrected draft, which still says "overspent its budget".
+- Slip 3: the corrected draft swaps "doubled" for "have not doubled ... compared with 2023-24" instead of giving the figures.
+- Slip 4: it added an extra section that is not in the output order, and wrote "Questions: none" although the skill says to leave the section out.
+Skill changes for v3: causal words and attributions get their own row; when a source offers more than one base (adopted or final budget), the corrected draft names the one used; a FIX replaces a wrong claim with the source's figures, not a negation; nothing outside the four sections.
