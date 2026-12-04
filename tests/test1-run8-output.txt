@@ -1,0 +1,25 @@
+Test 1, run 8: skill v11, copied from the published GitHub repo (commit 4b23894; the pasted prompt's SHA-256 was checked against one built from the published file). Fresh ChatGPT temporary chat, no personalization, 5 December 2026. Copied verbatim; line and cell breaks flattened, and "=" shown where the page has it. This is the example in the README.
+
+Table
+# | Draft says | Source says (where) | Check (arithmetic or base) | Verdict
+1 | 30,903 developers | Source 1, survey file description: "30,903 respondents" | 30,903 is the total survey respondents, not necessarily the number answering AI questions. | OK
+2 | 62% of developers are favorable toward AI tools; AI has won the workplace | Source 1, attitude question, All Respondents, n = 14,428: "Very favorable 4,564 (31.6%)" and "Somewhat favorable 4,385 (30.4%)" | (4,564 + 4,385) / 14,428 = 62.0%. The figure represents respondents answering this optional question, not all developers. It does not establish that AI has won the workplace. | REWORD
+3 | Nearly a third of developers (31%) now use AI for more than four hours a day | Source 1, daily AI usage question, All Respondents, n = 10,926: "4+ hours/day 3,378 (30.9%)" | 3,378 / 10,926 = 30.9%. This is a share of respondents reporting daily AI use, not all developers. The source includes exactly four hours. | FIX
+4 | 24% of companies provide approved AI tools and guidance | Source 1, organizational AI usage question, All Respondents, n = 13,167: "My organization provides approved AI tools and guidance for how to use them 3,154 (24.0%)" | 3,154 / 13,167 = 24.0%. The denominator is respondents answering the question, not companies. | FIX
+5 | Most leave AI use up to individuals | Source 1, organizational AI usage question, All Respondents, n = 13,167: "AI use is mostly optional and left up to individuals 3,915 (29.7%)" | 3,915 / 13,167 = 29.7%. Most requires over 50%; 29.7% is the largest individual response category, not a majority. | FIX
+6 | Heavy use drives satisfaction | Source 2, analyst's cross-tab: favorable attitudes compared with daily AI usage categories. | The cross-tab shows an association between usage frequency and favorable attitudes, not evidence that usage causes satisfaction. | REWORD
+7 | 81% of developers who use AI 4+ hours a day are favorable | Source 2, cross-tab: "4+ hours/day: 81.3% favorable (n = 3,372)" | 81.3% rounds to 81%. The group comprises respondents answering both questions, not all developers using AI 4+ hours daily. | REWORD
+8 | 47% of occasional users are favorable | Source 2, cross-tab: "under 1 hour and not every day: 47.4% favorable (n = 756)" | 47.4% rounds to 47%. The source identifies a specific group using AI under one hour and not every day; occasional users is broader. | REWORD
+
+Totals
+8 numbers checked. OK: rows 1 FIX: rows 3, 4, 5 REWORD: rows 2, 6, 7, 8 UNSOURCED: none CAN'T CHECK: none
+The most serious problem is the incorrect denominator: the draft repeatedly presents optional-question results as percentages of all developers or companies, when the underlying questions have substantially smaller respondent bases. It also incorrectly turns an association into a causal claim.
+
+Corrected draft
+Stack Overflow's 2026 survey of 30,903 developers shows 62% of respondents who answered the optional AI attitude question are favorable toward AI tools. Nearly a third of respondents who use AI daily (30.9%) use AI for at least four hours a day. Only 24% of respondents who answered the organizational AI question say their organization provides approved AI tools and guidance, while the largest response group (29.7%) says AI use is mostly optional and left up to individuals. Heavy use is associated with greater favorable attitudes: 81% of respondents who use AI 4+ hours a day and answered both questions are favorable, versus 47% of respondents who use AI for under one hour and not every day and answered both questions.
+
+My review of run 8:
+- Fixed since run 7 (v10): the totals line lists rows that match the table exactly (OK 1; FIX 3, 4, 5; REWORD 2, 6, 7, 8), with no count to get wrong; nothing thinks aloud about group sizes; a correct 81% on the wrong base is now REWORD, not FIX. "under 1 hour" is written out, so the whole answer displays.
+- Also good: it caught that "AI has won the workplace" isn't shown by a 62% favourability figure, and dropped it; the corrected draft is shorter than in earlier runs.
+- What I'd still change by hand: "survey of 30,903 developers" should say respondents (row 1 lets it through), and "who use AI daily" should add "and answered the question".
+- Verdict: I'd send this after those two edits.

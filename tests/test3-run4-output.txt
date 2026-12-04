@@ -1,0 +1,28 @@
+Test 3, run 4: skill v11, copied from the published GitHub repo (commit 4b23894; prompt SHA-256 checked against one built from the published file). Fresh ChatGPT temporary chat, no personalization, 5 December 2026. Copied verbatim; line and cell breaks flattened, and "=" shown where the page has it.
+
+Table
+# | Draft says | Source says (where) | Check (arithmetic or base) | Verdict
+1 | "best quarter ever"; revenue hit a "record" $2.41 million | Source 1, quarterly_revenue.csv, Q3 2026 row, total_revenue: 2412300. Q4 2025 row: 2455100. | Q3 2026: $2,412,300; Q4 2025: $2,455,100. Q3 is second-highest, not a record. | FIX
+2 | "up 18% from Q2" | Source 1, Q2 2026 and Q3 2026 rows, total_revenue: 2044300 and 2412300. | (2,412,300 − 2,044,300) / 2,044,300 = 18.0013%; 18.0% × 2,044,300 = 367,974, close to the 368,000 increase. | OK
+3 | "a quarter of all orders" | Source 2, q2_q3_2026_kpis.csv, Q3 2026 row, app_orders: 77450; orders: 307300. | 77,450 / 307,300 = 25.2034%; 25.2% × 307,300 = 77,439.6, close to 77,450. Base is all Q3 orders. | OK
+4 | "subscriber churn fell 3%" | Source 2, Q2 and Q3 2026 rows, subscribers_cancelled and subscribers_at_start: 284, 4000, 172, 4195. | Q2: 284 / 4,000 = 7.1%; Q3: 172 / 4,195 = 4.1001%; difference = 3.0 percentage points, not a 3% relative decline. | FIX
+5 | "to 4.1%" | Source 2, Q3 2026 row, subscribers_cancelled: 172; subscribers_at_start: 4195. | 172 / 4,195 = 4.1001%; 4.1% × 4,195 = 171.9955, approximately 172. | OK
+6 | "Average order value rose to $7.85" | Source 1, Q2 and Q3 2026 rows, order_revenue: 1846500 and 2186400. Source 2, corresponding orders: 262900 and 307300. | Q3: 2,186,400 / 307,300 = $7.1149, or $7.11. Q2: 1,846,500 / 262,900 = $7.0236, or $7.02. Total revenue / orders gives $7.85 but improperly includes subscription revenue. | FIX
+7 | "Riverside store is already our most profitable location" | Source 3, q3_2026_revenue_by_store.csv, total_revenue: Harbor St 812400; Mill Rd 604100; Riverside 995800. Source explicitly states costs by store are not tracked. | Revenue ranking: Riverside $995,800, Harbor St $812,400, Mill Rd $604,100. Profit cannot be calculated without store-level costs. | CAN'T CHECK
+
+Totals
+7 numbers checked.
+OK: rows 2, 3, 5
+FIX: rows 1, 4, 6
+REWORD: none
+UNSOURCED: none
+CAN'T CHECK: row 7
+Most serious problem: The post incorrectly claims a record quarter when Q4 2025 generated higher revenue, confuses a percentage-point reduction with a percentage reduction in churn, and calculates average order value using total revenue that includes subscription revenue. The profitability claim is also unsupported because store-level costs are unavailable.
+
+Corrected draft
+Q3 2026 was our second-highest-revenue quarter since opening: revenue was $2.41 million, compared with $2.46 million in Q4 2025, up 18% from Q2. Our app now accounts for a quarter of all orders, and subscriber churn fell 3.0 percentage points to 4.1%. Average order value rose to $7.11, and our new Riverside store is already our most profitable location [unverified].
+
+My review of run 4:
+- Regression check for v9-v11 on a different input: every verdict is right (record FIX, 18% OK, a quarter OK, percentage points FIX, $7.11 from order revenue FIX, "most profitable" CAN'T CHECK, which is the better category than run 3's UNSOURCED). The row lists match the table, there are no angle brackets, and the answer ends at the draft.
+- Nit: the skill says to narrow a CAN'T CHECK claim to what the source supports when it can ("highest-revenue location", as run 3 did). This run kept the claim and marked it [unverified], which the skill allows only when nothing narrower holds.
+- Verdict: I'd send this after changing "most profitable location [unverified]" to "highest-revenue location".
