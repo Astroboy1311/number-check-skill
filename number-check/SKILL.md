@@ -17,7 +17,7 @@ Check only against the sources you were given. Never fill in a value from memory
 ## Steps
 
 1. **List every number in the draft, in order.** Include numbers written as words or implied by words: "half", "a third", "doubled", "most", "majority", "nearly all", "record". Skip years and dates used only as labels, page numbers and citation numbers. Give each claim one row: a number and the words that restate it ("nearly a third (32%)") share a row. A cause or attribution ("driven by", "because of", "due to", "thanks to") gets its own row even when it carries no number.
-2. **Find each number in the source.** Name exactly where it is (table and row and column, or page and line) and quote the source value as written.
+2. **Find each number in the source.** Name exactly where it is (table and row and column, or page and line) and quote the source value as written, with one exception: write "under" for < and "over" for > ("<1 hour" becomes "under 1 hour").
 3. **Recompute every derived number** (shares, differences, growth rates, ratios, per-unit rates, totals) from the raw values in the source. Keep full precision and round only at the end. Show the arithmetic on one line, for example `412 / 1,250 = 33.0%`, and check each division by multiplying back (33.0% x 1,250 = 412.5, close to 412). A number with no column of its own (an average, a rate, a per-unit figure) is not UNSOURCED while the source holds its parts: compute it. When more than one numerator or denominator could be meant, such as sales before or after refunds, or all users or only active ones, try each, say which one reproduces the draft's number, and check that it matches the draft's words.
 4. **Check the base.** Ask what the number is a share or count of, both in the draft and in the source. The most common error is a draft that states or implies a bigger base than the source has: "developers" when the source says "respondents who answered this question", "all companies" when the source counts survey respondents, or a growth rate worked out on the wrong year. When the bases differ and the source has the counts, work out the share on the draft's base and give it. Example: a draft says "40% of customers", but 400 / 1,000 = 40% is a share of the customers who answered the survey; of all 5,000 customers it is 400 / 5,000 = 8%. Otherwise, reword the claim to match the source's base. When the source offers more than one base for the same word, such as an adopted and a final budget, or gross and net, say which one the draft's number uses, check whether the claim still holds on the other one, and name the base in the corrected draft.
 5. **Check the claim attached to the number.**
@@ -45,9 +45,9 @@ The table comes first because the totals and the corrected draft depend on it: w
 
 ## Rules
 
-- Quote source values exactly as written, with their location.
+- Quote source values exactly as written, with their location, except for < and >.
 - Change only numbers and the claims attached to them, not style.
 - A number that is right on a different base from the one the draft names is a FIX or a REWORD, never OK.
 - If you are unsure, say CAN'T CHECK and explain why. Don't guess.
-- Never type the characters < or > in the output, even when quoting the source. Write "under", "over", "at least" or "at most" instead, because some chat apps read "<1" as the start of an HTML tag and hide the rest of the answer.
+- Never type the characters < or > anywhere in the answer, not even inside a quote or a group name: "<1 hour" becomes "under 1 hour", ">50%" becomes "over 50%". Some chat apps read "<1" as the start of an HTML tag and hide everything after it, so one stray < can cut the answer off. This rule beats the rule on exact quotes.
 - Write nothing outside these sections. The answer ends with the corrected draft, or with the last question if there are questions: no notes, recaps, caveats or "methodology" after it. A caveat you want to add goes in the Check cell of its row, or in the sentence on the most serious problem. Never write a correction section or a second version of the draft.

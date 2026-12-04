@@ -1,0 +1,18 @@
+Test 1, run 6: skill v9, copied from the published GitHub repo (commit bbb2ec5). Fresh ChatGPT temporary chat, no personalization, 5 December 2026. Copied verbatim as displayed; line and cell breaks flattened, and "=" shown where the page has it.
+
+1. Number check
+# | Draft says | Source says (where) | Check (arithmetic or base) | Verdict
+1 | Survey of 30,903 developers | Source 1, survey file description: "30,903 respondents" | 30,903 is correct, but the source calls them respondents, not necessarily developers who answered AI questions. | FIX
+2 | 62% of developers are favorable toward AI tools | Source 1, attitude question, All Respondents, n = 14,428: "Very favorable 4,564 (31.6%)" and "Somewhat favorable 4,385 (30.4%)" | (4,564 + 4,385) / 14,428 = 62.0%. The base is attitude-question respondents, not all developers. | FIX
+3 | Nearly a third (31%) use AI for more than four hours a day | Source 1, daily AI usage question, All Respondents, n = 10,926: "4+ hours/day 3,378 (30.9%)" | 3,378 / 10,926 = 30.9%. The base is respondents answering the question about daily AI use. Also, 4+ means at least four hours, not more than four. | FIX
+4 | Only 24% of companies provide approved AI tools and guidance | Source 1, organizational AI question, All Respondents, n = 13,167: "My organization provides approved AI tools and guidance for how to use them 3,154 (24.0%)" | 3,154 / 13,167 = 24.0%. This measures respondents' descriptions of their organizations, not a census of companies. | FIX
+5 | Most leave AI use up to individuals | Source 1, organizational AI question, n = 13,167: "AI use is mostly optional and left up to individuals 3,915 (29.7%)" | 3,915 / 13,167 = 29.7%. This is not a majority; most requires over 50%. | FIX
+6 | Heavy use drives satisfaction | Source 2, analyst's cross-tab: favorable attitudes by daily AI usage category. | The cross-tab shows an association between usage frequency and favorable attitudes, not causation. | REWORD
+7 | 81% of developers who use AI 4+ hours a day are favorable | Source 2: "4+ hours/day: 81.3% favorable (n = 3,372)" | 81.3% rounds to 81%. The comparison group consists of 3,372 respondents answering both questions, not all developers. | FIX
+8 | 47% of occasional users are favorable | Source 2: "
+[the displayed answer ends here: the rest of row 8, the totals line and the corrected draft are not shown]
+
+My review of run 6:
+- Slip (serious): the answer vanished at row 8, where the model began quoting the source label "<1 hour and not every day" with a literal "<". ChatGPT's display reads "<1" as the start of an HTML tag and hides everything after it, the same failure as v1 and v3. The skill told it never to type < or >, but it also told it twice to quote source values "exactly as written". The model followed the quoting rule. The two rules contradict each other, so the fix is to put the exception inside the quoting rule itself.
+- The rows that did show were sound: the bases, "at least four hours" and association-not-cause are all right. The new totals format could not be checked because the answer was cut off before it.
+Skill change for v10: step 2 and the quoting rule now say to quote exactly except that < becomes "under" and > becomes "over", with "<1 hour" -> "under 1 hour" as the example.
